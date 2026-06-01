@@ -1,0 +1,60 @@
+import type { ModuleMeta } from "../types";
+
+export const MODULES: ReadonlyArray<ModuleMeta> = [
+  {
+    id: "nun",
+    path: "/nun-sakinah",
+    title: "Nun Sakinah & Tanwin",
+    desc: "Izhar, Idgham, Iqlab, Ikhfa' — 4 hukum asas",
+    count: "4 hukum",
+    warna: "emerald",
+  },
+  {
+    id: "mim",
+    path: "/mim-sakinah",
+    title: "Mim Sakinah",
+    desc: "Ikhfa' Syafawi, Idgham Mimi, Izhar Syafawi",
+    count: "3 hukum",
+    warna: "teal",
+  },
+  {
+    id: "mad",
+    path: "/mad",
+    title: "Hukum Mad",
+    desc: "Mad Asli, Wajib, Jaiz, 'Aridh, Lazim",
+    count: "5 hukum",
+    warna: "rose",
+  },
+  {
+    id: "qalqalah",
+    path: "/qalqalah",
+    title: "Qalqalah",
+    desc: "Sughra, Kubra, Akbar — pantulan قطب جد",
+    count: "3 hukum",
+    warna: "violet",
+  },
+  {
+    id: "ra",
+    path: "/ra",
+    title: "Hukum Ra",
+    desc: "Tafkhim, Tarqiq, Jawazul Wajhayn",
+    count: "3 hukum",
+    warna: "sky",
+  },
+  {
+    id: "lam",
+    path: "/lam",
+    title: "Lam Syamsiah & Qamariah",
+    desc: "Lam jelas vs Lam digandakan",
+    count: "2 hukum",
+    warna: "amber",
+  },
+  {
+    id: "hafs",
+    path: "/hafs-istimewa",
+    title: "Keistimewaan Hafs",
+    desc: "Imalah · Isymam · Tashil · Naql",
+    count: "4 tempat unik",
+    warna: "amber",
+  },
+];
