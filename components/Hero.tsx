@@ -1,33 +1,39 @@
 import Link from "next/link";
 import { Sparkles, GraduationCap, Trophy } from "lucide-react";
-import { CornerMotif } from "./CornerMotif";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-700 via-emerald-600 to-teal-700 p-8 text-white shadow-xl shadow-emerald-200/50 sm:p-12 dark:shadow-emerald-950/50">
-      <CornerMotif className="pointer-events-none absolute -right-8 -top-8 h-56 w-56 text-white/20" />
-      <CornerMotif className="pointer-events-none absolute -bottom-12 -left-12 h-64 w-64 text-white/10" />
+    <section className="relative overflow-hidden rounded-3xl text-white shadow-xl shadow-emerald-200/50 dark:shadow-emerald-950/50">
+      {/* Background imej sekolah SAS */}
+      <div
+        className="absolute inset-0 bg-cover bg-center"
+        style={{ backgroundImage: "url(/sas-school.jpg)" }}
+        aria-hidden="true"
+      />
+      {/* Overlay gradient hijau supaya teks jelas */}
+      <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/85 via-emerald-800/75 to-teal-800/85" />
 
-      <div className="relative max-w-xl">
+      <div className="relative max-w-xl p-8 sm:p-12">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-medium backdrop-blur">
           <Sparkles className="h-3.5 w-3.5" />
-          Riwayat Hafs &apos;an &apos;Asim
+          Sekolah Sultan Alam Shah · Since 1963
         </div>
 
         <h1 className="mb-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-          Belajar Tajwid dengan Mudah,
+          Bijak Tajwid <span className="text-emerald-100">SAS</span>
           <br />
-          <span className="text-emerald-100">Faham dengan Jelas.</span>
+          <span className="text-base font-medium text-emerald-100/90 sm:text-lg">
+            Cita · Usaha · Jaya
+          </span>
         </h1>
 
         <p className="text-emerald-50/90">
-          Aplikasi interaktif untuk pelajar baharu memahami kaedah bacaan al-Quran
-          mengikut Tariq Shatibiyyah. 7 modul, audio sebenar, dan 25 soalan kuiz.
+          Aplikasi interaktif belajar tajwid mengikut Riwayat Hafs &apos;an &apos;Asim — 13 modul lengkap, audio sebenar, dan kuiz interaktif.
         </p>
 
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
-            href="/nun-sakinah"
+            href="/makhraj"
             className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-emerald-800 shadow-sm transition hover:scale-[1.02] hover:bg-emerald-50"
           >
             <GraduationCap className="h-4 w-4" />

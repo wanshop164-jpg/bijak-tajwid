@@ -12,6 +12,12 @@ import {
   Zap,
   Type,
   Circle,
+  Mic,
+  Combine,
+  MapPin,
+  StopCircle,
+  ArrowRightLeft,
+  Bookmark,
 } from "lucide-react";
 import type { ModuleMeta, Warna } from "@/lib/types";
 import { useApp } from "./Providers";
@@ -21,13 +27,19 @@ interface ModuleCardProps {
 }
 
 const iconMap: Record<ModuleMeta["id"], ReactNode> = {
+  makhraj: <Mic className="h-6 w-6" />,
+  "alif-lam": <Circle className="h-6 w-6" />,
+  "hamzah-wasal": <Bookmark className="h-6 w-6" />,
+  waqaf: <StopCircle className="h-6 w-6" />,
   nun: <Compass className="h-6 w-6" />,
   mim: <Sparkles className="h-6 w-6" />,
+  "jenis-idgham": <Combine className="h-6 w-6" />,
   mad: <BookOpen className="h-6 w-6" />,
-  hafs: <Star className="h-6 w-6" />,
   qalqalah: <Zap className="h-6 w-6" />,
   ra: <Type className="h-6 w-6" />,
-  lam: <Circle className="h-6 w-6" />,
+  "lam-jalalah": <MapPin className="h-6 w-6" />,
+  iltiqa: <ArrowRightLeft className="h-6 w-6" />,
+  hafs: <Star className="h-6 w-6" />,
 };
 
 interface Tint {
@@ -38,42 +50,12 @@ interface Tint {
 }
 
 const tints: Record<Warna, Tint> = {
-  emerald: {
-    gradient: "from-emerald-500/15 to-emerald-700/5 dark:from-emerald-500/20 dark:to-emerald-900/10",
-    ring: "ring-emerald-200 dark:ring-emerald-800",
-    accent: "text-emerald-700 dark:text-emerald-300",
-    dot: "bg-emerald-500",
-  },
-  teal: {
-    gradient: "from-teal-500/15 to-teal-700/5 dark:from-teal-500/20 dark:to-teal-900/10",
-    ring: "ring-teal-200 dark:ring-teal-800",
-    accent: "text-teal-700 dark:text-teal-300",
-    dot: "bg-teal-500",
-  },
-  rose: {
-    gradient: "from-rose-500/15 to-rose-700/5 dark:from-rose-500/20 dark:to-rose-900/10",
-    ring: "ring-rose-200 dark:ring-rose-800",
-    accent: "text-rose-700 dark:text-rose-300",
-    dot: "bg-rose-500",
-  },
-  amber: {
-    gradient: "from-amber-500/15 to-amber-700/5 dark:from-amber-500/20 dark:to-amber-900/10",
-    ring: "ring-amber-200 dark:ring-amber-800",
-    accent: "text-amber-700 dark:text-amber-300",
-    dot: "bg-amber-500",
-  },
-  violet: {
-    gradient: "from-violet-500/15 to-violet-700/5 dark:from-violet-500/20 dark:to-violet-900/10",
-    ring: "ring-violet-200 dark:ring-violet-800",
-    accent: "text-violet-700 dark:text-violet-300",
-    dot: "bg-violet-500",
-  },
-  sky: {
-    gradient: "from-sky-500/15 to-sky-700/5 dark:from-sky-500/20 dark:to-sky-900/10",
-    ring: "ring-sky-200 dark:ring-sky-800",
-    accent: "text-sky-700 dark:text-sky-300",
-    dot: "bg-sky-500",
-  },
+  emerald: { gradient: "from-emerald-500/15 to-emerald-700/5 dark:from-emerald-500/20 dark:to-emerald-900/10", ring: "ring-emerald-200 dark:ring-emerald-800", accent: "text-emerald-700 dark:text-emerald-300", dot: "bg-emerald-500" },
+  teal: { gradient: "from-teal-500/15 to-teal-700/5 dark:from-teal-500/20 dark:to-teal-900/10", ring: "ring-teal-200 dark:ring-teal-800", accent: "text-teal-700 dark:text-teal-300", dot: "bg-teal-500" },
+  rose: { gradient: "from-rose-500/15 to-rose-700/5 dark:from-rose-500/20 dark:to-rose-900/10", ring: "ring-rose-200 dark:ring-rose-800", accent: "text-rose-700 dark:text-rose-300", dot: "bg-rose-500" },
+  amber: { gradient: "from-amber-500/15 to-amber-700/5 dark:from-amber-500/20 dark:to-amber-900/10", ring: "ring-amber-200 dark:ring-amber-800", accent: "text-amber-700 dark:text-amber-300", dot: "bg-amber-500" },
+  violet: { gradient: "from-violet-500/15 to-violet-700/5 dark:from-violet-500/20 dark:to-violet-900/10", ring: "ring-violet-200 dark:ring-violet-800", accent: "text-violet-700 dark:text-violet-300", dot: "bg-violet-500" },
+  sky: { gradient: "from-sky-500/15 to-sky-700/5 dark:from-sky-500/20 dark:to-sky-900/10", ring: "ring-sky-200 dark:ring-sky-800", accent: "text-sky-700 dark:text-sky-300", dot: "bg-sky-500" },
 };
 
 export function ModuleCard({ meta }: ModuleCardProps) {
@@ -99,15 +81,11 @@ export function ModuleCard({ meta }: ModuleCardProps) {
 
       <div className="relative">
         <div className="mb-4 flex items-center justify-between">
-          <div
-            className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white ${t.accent} ring-1 ${t.ring} dark:bg-stone-900`}
-          >
+          <div className={`inline-flex h-11 w-11 items-center justify-center rounded-xl bg-white ${t.accent} ring-1 ${t.ring} dark:bg-stone-900`}>
             {iconMap[meta.id]}
           </div>
           {!siap && (
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-xs font-medium ${t.accent} ring-1 ${t.ring} dark:bg-stone-900/80`}
-            >
+            <span className={`inline-flex items-center gap-1.5 rounded-full bg-white/80 px-2.5 py-1 text-xs font-medium ${t.accent} ring-1 ${t.ring} dark:bg-stone-900/80`}>
               <span className={`h-1.5 w-1.5 rounded-full ${t.dot}`} />
               {meta.count}
             </span>

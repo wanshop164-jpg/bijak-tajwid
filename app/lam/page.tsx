@@ -13,7 +13,7 @@ export default function LamPage() {
       tajuk="Lam Syamsiah & Qamariah"
       sari="Lam pada 'الـ' — dibaca jelas (qamariah) atau disenyapkan & digandakan (syamsiah)"
       data={LAM}
-      moduleId="lam"
+      moduleId="alif-lam"
     />
   );
 }

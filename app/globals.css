@@ -6,11 +6,7 @@
   --color-bg: #f7fbf8;
 }
 
-html,
-body {
-  padding: 0;
-  margin: 0;
-}
+html, body { padding: 0; margin: 0; }
 
 body {
   min-height: 100vh;
@@ -31,154 +27,51 @@ html.dark body {
     #0c0a09;
 }
 
-/* Selection */
-::selection {
-  background: #10b98133;
-  color: #064e3b;
-}
+::selection { background: #10b98133; color: #064e3b; }
+html.dark ::selection { background: #10b98155; color: #d1fae5; }
 
-html.dark ::selection {
-  background: #10b98155;
-  color: #d1fae5;
-}
-
-/* Focus rings */
 :focus-visible {
   outline: 2px solid #10b981;
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-/* Arabic text refinement */
 [lang="ar"] {
   font-feature-settings: "kern" 1, "calt" 1;
 }
 
-/* ─────────────────────────────────────────────────────────
-   QURAN VIEWER — teks Uthmani & tajwid berwarna
-   ───────────────────────────────────────────────────────── */
-
+/* Quran reader — Rasm Uthmani */
 .quran-text {
   font-family: var(--font-amiri), "Amiri Quran", "Scheherazade New", "Traditional Arabic", serif;
   font-size: 2rem;
-  line-height: 2.3;
+  line-height: 2.4;
   color: #1c1917;
   direction: rtl;
   text-align: right;
   font-weight: 400;
 }
 
-html.dark .quran-text {
-  color: #f5f5f4;
-}
+html.dark .quran-text { color: #f5f5f4; }
 
 @media (min-width: 640px) {
-  .quran-text { font-size: 2.25rem; line-height: 2.4; }
+  .quran-text { font-size: 2.25rem; line-height: 2.5; }
 }
 
-/* Tajwid color mapping (dari API Quran.com)
-   Setiap <tajweed class="..."> akan diwarnakan mengikut hukum.
-   Rujukan warna: standard mushaf tajweed berkod warna. */
-
-.quran-tajweed tajweed { display: inline; }
-
-/* Idgham bila ghunnah (لـ ر) — hijau gelap */
-.quran-tajweed tajweed.idgham_wo_ghunnah,
-.quran-tajweed tajweed.idgham_mutaqaribayn,
-.quran-tajweed tajweed.idgham_mutajanisayn,
-.quran-tajweed tajweed.idgham_mutamathilayn {
-  color: #16a34a;
-}
-
-/* Idgham ma'al ghunnah & Idgham Mimi — hijau */
-.quran-tajweed tajweed.idgham_ghunnah,
-.quran-tajweed tajweed.idgham_shafawi {
-  color: #059669;
-}
-
-/* Mad Wajib/Lazim — merah */
-.quran-tajweed tajweed.madda_obligatory,
-.quran-tajweed tajweed.madda_necessary,
-.quran-tajweed tajweed.madda_necesssary {
-  color: #dc2626;
-}
-
-/* Mad Asli & Jaiz — jingga */
-.quran-tajweed tajweed.madda_normal,
-.quran-tajweed tajweed.madda_permissible {
-  color: #ea580c;
-}
-
-/* Qalqalah — ungu */
-.quran-tajweed tajweed.qalaqah,
-.quran-tajweed tajweed.qalqalah {
-  color: #9333ea;
-}
-
-/* Ikhfa & Ikhfa Syafawi — kuning gelap */
-.quran-tajweed tajweed.ikhafa,
-.quran-tajweed tajweed.ikhfa,
-.quran-tajweed tajweed.ikhafa_shafawi,
-.quran-tajweed tajweed.ikhfa_shafawi {
-  color: #ca8a04;
-}
-
-/* Iqlab — biru */
-.quran-tajweed tajweed.iqlab {
-  color: #0284c7;
-}
-
-/* Lam Syamsiah / Idgham Syamsi — ungu lembut */
-.quran-tajweed tajweed.laam_shamsiyah,
-.quran-tajweed tajweed.silent {
-  color: #7c3aed;
-}
-
-/* Hamzah Wasl — kelabu */
-.quran-tajweed tajweed.ham_wasl,
-.quran-tajweed tajweed.hamza_wasl {
-  color: #64748b;
-}
-
-/* Ghunnah — emerald lembut */
-.quran-tajweed tajweed.ghunnah {
-  color: #047857;
-}
-
-/* Dalam mod gelap, naikkan kontras warna */
-html.dark .quran-tajweed tajweed.idgham_wo_ghunnah,
-html.dark .quran-tajweed tajweed.idgham_mutaqaribayn,
-html.dark .quran-tajweed tajweed.idgham_mutajanisayn,
-html.dark .quran-tajweed tajweed.idgham_mutamathilayn { color: #4ade80; }
-html.dark .quran-tajweed tajweed.idgham_ghunnah,
-html.dark .quran-tajweed tajweed.idgham_shafawi { color: #34d399; }
-html.dark .quran-tajweed tajweed.madda_obligatory,
-html.dark .quran-tajweed tajweed.madda_necessary,
-html.dark .quran-tajweed tajweed.madda_necesssary { color: #f87171; }
-html.dark .quran-tajweed tajweed.madda_normal,
-html.dark .quran-tajweed tajweed.madda_permissible { color: #fb923c; }
-html.dark .quran-tajweed tajweed.qalaqah,
-html.dark .quran-tajweed tajweed.qalqalah { color: #c084fc; }
-html.dark .quran-tajweed tajweed.ikhafa,
-html.dark .quran-tajweed tajweed.ikhfa,
-html.dark .quran-tajweed tajweed.ikhafa_shafawi,
-html.dark .quran-tajweed tajweed.ikhfa_shafawi { color: #facc15; }
-html.dark .quran-tajweed tajweed.iqlab { color: #38bdf8; }
-html.dark .quran-tajweed tajweed.laam_shamsiyah,
-html.dark .quran-tajweed tajweed.silent { color: #a78bfa; }
-html.dark .quran-tajweed tajweed.ham_wasl,
-html.dark .quran-tajweed tajweed.hamza_wasl { color: #94a3b8; }
-html.dark .quran-tajweed tajweed.ghunnah { color: #6ee7b7; }
-
-/* Smooth transitions */
 * {
   transition-property: background-color, border-color, color, fill, stroke;
   transition-duration: 200ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    transition-duration: 0ms !important;
-    animation-duration: 0ms !important;
-  }
+  * { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+/* Animations for achievement toast */
+@keyframes bounce-in {
+  0% { transform: translate(-50%, -100%) scale(0.8); opacity: 0; }
+  60% { transform: translate(-50%, 0%) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, 0%) scale(1); opacity: 1; }
+}
+.animate-bounce-in {
+  animation: bounce-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }

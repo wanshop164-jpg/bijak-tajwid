@@ -1,18 +1,13 @@
-// Tipe data untuk seluruh aplikasi Bijak Tajwid
-
 export type Warna = "emerald" | "amber" | "rose" | "teal" | "violet" | "sky";
 
-export type ModuleId = "nun" | "mim" | "mad" | "hafs" | "qalqalah" | "ra" | "lam";
+export type ModuleId =
+  | "makhraj" | "alif-lam" | "nun" | "mim" | "jenis-idgham"
+  | "mad" | "ra" | "lam-jalalah" | "qalqalah" | "waqaf"
+  | "hamzah-wasal" | "iltiqa" | "hafs";
 
-export type QuizCategory =
-  | "all"
-  | "nun"
-  | "mim"
-  | "mad"
-  | "hafs"
-  | "qalqalah"
-  | "ra"
-  | "lam";
+export type QuizCategory = "all" | "nun" | "mim" | "mad" | "hafs" | "qalqalah" | "ra" | "lam";
+
+export type UserRole = "cikgu" | "pelajar" | null;
 
 export interface Contoh {
   readonly arab: string;
@@ -61,19 +56,58 @@ export interface ModuleMeta {
   readonly desc: string;
   readonly count: string;
   readonly warna: Warna;
-}
-
-// localStorage progress shape
-export interface UserProgress {
-  readonly nama: string | null;
-  readonly modulSiap: ReadonlyArray<ModuleId>;
-  readonly kuizSejarah: ReadonlyArray<KuizResult>;
-  readonly mod: "terang" | "gelap";
+  readonly kategori: "asas" | "hukum" | "bacaan-khas";
 }
 
 export interface KuizResult {
-  readonly tarikh: string; // ISO date
+  readonly tarikh: string;
   readonly markah: number;
   readonly jumlah: number;
   readonly kategori: QuizCategory;
+}
+
+export interface Streak {
+  readonly hari: number;
+  readonly tarikhTerakhir: string; // ISO date YYYY-MM-DD
+}
+
+export interface BookmarkAyat {
+  readonly surah: number;
+  readonly ayat: number;
+  readonly tarikh: string; // ISO timestamp
+}
+
+export interface UserProgress {
+  readonly nama: string | null;
+  readonly role: UserRole;
+  readonly modulSiap: ReadonlyArray<ModuleId>;
+  readonly kuizSejarah: ReadonlyArray<KuizResult>;
+  readonly mod: "terang" | "gelap";
+  readonly streak: Streak;
+  readonly bookmarks: ReadonlyArray<BookmarkAyat>;
+}
+
+export interface MakhrajKategori {
+  readonly id: string;
+  readonly nama: string;
+  readonly namaLatin: string;
+  readonly maksud: string;
+  readonly huruf: string;
+  readonly bilHuruf: number;
+  readonly sub: ReadonlyArray<MakhrajSub>;
+  readonly warna: Warna;
+  readonly icon: string;
+}
+
+export interface MakhrajSub {
+  readonly tempat: string;
+  readonly huruf: string;
+}
+
+export interface TandaWaqaf {
+  readonly tanda: string;
+  readonly namaArab: string;
+  readonly nama: string;
+  readonly maksud: string;
+  readonly warna: Warna;
 }

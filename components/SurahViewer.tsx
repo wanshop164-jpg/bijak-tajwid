@@ -48,7 +48,7 @@ export function SurahViewer({ surahNombor }: SurahViewerProps) {
             Memuat ayat-ayat al-Quran...
           </p>
           <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
-            Sumber: Quran.com Foundation API
+            Sumber teks: Mushaf Madinah (Rasm Uthmani)
           </p>
         </div>
       </div>
