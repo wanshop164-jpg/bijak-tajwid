@@ -1,0 +1,210 @@
+========================================
+    TAJWID WARRIOR - GAME GUIDE
+========================================
+
+🎮 HOW TO OPEN AND PLAY THE GAME
+================================
+
+METHOD 1: Using the Batch File (Recommended)
+--------------------------------------------
+1. Double-click on "Open Website.bat"
+2. A command prompt will open and start a local server
+3. Your default browser will automatically open to the game
+4. If not, manually go to: http://localhost:8000
+5. Press Ctrl+C in the command prompt to stop the server when done
+
+METHOD 2: Using Python Directly
+-------------------------------
+1. Open Command Prompt or Terminal
+2. Navigate to the Tajwid Warrior folder
+3. Run: python -m http.server 8000
+4. Open your browser and go to: http://localhost:8000
+5. Press Ctrl+C to stop the server when done
+
+METHOD 3: Direct File Opening (Limited)
+---------------------------------------
+1. Double-click on "index.html"
+2. Note: Some features may not work properly this way
+3. Recommended to use Method 1 or 2 for full functionality
+
+🎯 GAME SETUP AND PLAYING
+=========================
+
+STEP 1: Game Setup
+------------------
+1. Click "🎮 Start Playing" on the main page
+2. Choose number of players (2-5)
+3. Enter player names
+4. Select player colors
+5. Click "🚀 Start Game"
+
+STEP 2: Playing the Game
+------------------------
+1. Players take turns rolling the dice
+2. Move your token around the board
+3. Land on special squares:
+   - ❓ Question squares: Answer Tajwid questions
+   - 🎁 Bonus squares: Scan QR codes
+   - 🚨 Prison square: Choose penalty option
+4. First player to reach FINISH wins!
+
+📚 GAME RULES
+=============
+
+OBJECTIVE
+---------
+Be the first player to reach the finish line while learning Tajwid rules.
+
+MOVEMENT
+--------
+- Roll dice (1-6) and move clockwise
+- Passing START gives +1000 points
+- Land on FINISH to win
+
+SPECIAL SQUARES
+---------------
+❓ Question Squares (Positions 2, 5, 13, 16):
+- Answer Tajwid questions correctly
+- +200 points for correct answers
+- 3 attempts allowed
+- Wrong 3 times = go to PRISON
+
+🎁 Bonus Squares (Positions 7, 18):
+- Scan QR codes for special rewards
+- Continue to next turn
+
+🚨 Prison Square (Position 11):
+- Choose: Skip 2 turns, Pay 500 points, or Answer question
+- If sent by failing questions: Must skip turns
+
+SCORING
+-------
+- Correct question answers: +200 points
+- Passing START: +1000 points
+- Prison penalty: -500 points
+- Maximum score: 25,000 points
+
+🎓 EDUCATIONAL CONTENT
+======================
+
+TAJWID RULES COVERED:
+---------------------
+• Idgham (Bighunnah, Bilaghunnah, Mutamasilain)
+• Izhar (Halqi, Syafawi)
+• Ikhfa (Halqi, Syafawi)
+• Iqlab
+• Qalqalah
+• Mad (Asli, Jaiz Munfasil, Wajib Muttasil, Lazim Kalimi, Badal)
+• Ghunnah
+
+QUESTION TYPES:
+--------------
+• Kad Tajwid: Basic rule explanations
+• Kad Cabaran: Applied practice questions
+
+📱 COMPATIBILITY
+================
+
+SUPPORTED BROWSERS:
+------------------
+✓ Chrome 60+
+✓ Firefox 55+
+✓ Safari 12+
+✓ Edge 79+
+
+DEVICES:
+--------
+✓ Desktop computers
+✓ Laptops
+✓ Tablets
+✓ Mobile phones
+
+REQUIREMENTS:
+-------------
+• Modern web browser
+• JavaScript enabled
+• Internet connection (for first load)
+• Python (for local server method)
+
+🔧 TROUBLESHOOTING
+==================
+
+GAME WON'T OPEN:
+----------------
+1. Make sure Python is installed
+2. Try Method 2 (Python directly)
+3. Check if port 8000 is available
+4. Try a different port: python -m http.server 8080
+
+GAME NOT WORKING PROPERLY:
+--------------------------
+1. Use local server (Method 1 or 2)
+2. Clear browser cache
+3. Try different browser
+4. Check JavaScript is enabled
+
+QUESTIONS NOT LOADING:
+----------------------
+1. Refresh the page
+2. Check internet connection
+3. Try clearing browser data
+4. Restart the server
+
+SAVE DATA ISSUES:
+-----------------
+1. Check browser supports localStorage
+2. Try different browser
+3. Clear browser data and restart
+
+📞 SUPPORT
+==========
+
+FOR TECHNICAL ISSUES:
+---------------------
+• Check browser console for errors
+• Try different browser
+• Restart the server
+• Clear browser cache
+
+FOR GAME QUESTIONS:
+-------------------
+• Read the rules page in the game
+• Check the question database file
+• Practice with the educational content
+
+FOR TAJWID LEARNING:
+--------------------
+• Study the question content
+• Practice with real Quranic text
+• Consult with Islamic scholars
+• Use additional Tajwid resources
+
+🎯 LEARNING TIPS
+================
+
+FOR STUDENTS:
+-------------
+• Play regularly to reinforce learning
+• Study the questions you get wrong
+• Practice with real Quranic recitation
+• Discuss with teachers and peers
+
+FOR TEACHERS:
+-------------
+• Use as classroom activity
+• Customize questions for your students
+• Track student progress
+• Supplement with traditional teaching
+
+FOR FAMILIES:
+-------------
+• Play together for family bonding
+• Make it a regular learning activity
+• Encourage discussion about Tajwid
+• Celebrate learning achievements
+
+========================================
+    ENJOY LEARNING TAJWID!
+========================================
+
+Made with ❤️ for Islamic education 

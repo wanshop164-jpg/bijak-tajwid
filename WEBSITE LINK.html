@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid Warrior - Website Link</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .link-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            text-align: center;
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .title {
+            color: #e94560;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .main-link {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+            margin-bottom: 2rem;
+        }
+
+        .main-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .quick-link {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .quick-link:hover {
+            background: rgba(233, 69, 96, 0.2);
+            border-color: #e94560;
+            transform: translateY(-2px);
+            color: white;
+        }
+
+        .link-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .description {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .copy-link {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            font-family: monospace;
+            word-break: break-all;
+        }
+
+        .copy-button {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: background 0.3s ease;
+        }
+
+        .copy-button:hover {
+            background: rgba(233, 69, 96, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .link-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .quick-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="link-container">
+        <div class="game-icon">🎲</div>
+        <h1 class="title">Tajwid Warrior</h1>
+        <p class="subtitle">Website Link</p>
+        
+        <p class="description">
+            Click the button below to open the Tajwid Warrior website in your browser.
+        </p>
+
+        <a href="index.html" class="main-link" onclick="openWebsite()">
+            🚀 OPEN WEBSITE
+        </a>
+
+        <div class="quick-links">
+            <a href="game.html" class="quick-link">
+                <div class="link-icon">🎮</div>
+                <strong>Play Game</strong>
+            </a>
+            <a href="rules.html" class="quick-link">
+                <div class="link-icon">📖</div>
+                <strong>Game Rules</strong>
+            </a>
+            <a href="about.html" class="quick-link">
+                <div class="link-icon">ℹ️</div>
+                <strong>About</strong>
+            </a>
+            <a href="contact.html" class="quick-link">
+                <div class="link-icon">📞</div>
+                <strong>Contact</strong>
+            </a>
+        </div>
+
+        <div class="copy-link">
+            <strong>File Path:</strong><br>
+            <span id="filePath">Loading...</span>
+            <br>
+            <button class="copy-button" onclick="copyPath()">📋 Copy Path</button>
+        </div>
+    </div>
+
+    <script>
+        // Display the current file path
+        document.getElementById('filePath').textContent = window.location.href;
+
+        function openWebsite() {
+            // Add a small delay for visual feedback
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 200);
+        }
+
+        function copyPath() {
+            const path = window.location.href;
+            navigator.clipboard.writeText(path).then(() => {
+                const button = document.querySelector('.copy-button');
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = path;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                const button = document.querySelector('.copy-button');
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                setTimeout(() => {
+                    button.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        // Auto-open website after 3 seconds
+        setTimeout(() => {
+            if (confirm('Would you like to open the website now?')) {
+                window.location.href = 'index.html';
+            }
+        }, 3000);
+    </script>
+</body>
+</html> 

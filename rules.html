@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Rules - Tajwid Warrior</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+
+        .rules-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-section h2 {
+            color: #e94560;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rules-section h3 {
+            color: #ff6b6b;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        .rules-section ul, .rules-section ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .rules-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .game-board-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .board-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 100px 1rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎲 Tajwid Warrior</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="game.html">Play Game</a>
+            <a href="rules.html">Rules</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📖 Game Rules</h1>
+            <p>Learn how to play Tajwid Warrior and master the rules of Quranic recitation</p>
+        </div>
+
+        <div class="rules-section">
+            <h2>🎯 Objective</h2>
+            <p>The goal of Tajwid Warrior is to be the first player to reach the finish line while learning and practicing Tajwid rules through interactive gameplay.</p>
+        </div>
+
+        <div class="rules-section">
+            <h2>🎮 How to Play</h2>
+            
+            <h3>1. Game Setup</h3>
+            <ul>
+                <li>Choose 2-5 players and enter their names</li>
+                <li>Each player selects a unique token color</li>
+                <li>All players start at the beginning of the board</li>
+                <li>Players take turns in clockwise order</li>
+            </ul>
+
+            <h3>2. Taking Turns</h3>
+            <ul>
+                <li>Click the spinning wheel or "Spin Wheel" button</li>
+                <li>The wheel will spin and land on a number (1-6)</li>
+                <li>Move your token forward by the number of spaces shown</li>
+                <li>Your turn ends and the next player goes</li>
+            </ul>
+
+            <h3>3. Board Movement</h3>
+            <ul>
+                <li>The board has <span class="highlight">24 total spaces</span> arranged in an 8x5 grid (positions 0-23)</li>
+                <li>Movement is <span class="highlight">anti-clockwise</span> around the board</li>
+                <li>Start from the green "START" space (position 0)</li>
+                <li>First player to reach the red "FINISH" space (position 23) wins</li>
+            </ul>
+
+            <h3>4. Scoring System</h3>
+            <ul>
+                <li>Each space moved forward adds points to your score</li>
+                <li>Landing on special spaces may give bonus points</li>
+                <li>Your total score is tracked throughout the game</li>
+                <li>Higher scores are saved to the leaderboard</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>🎲 Spinning Wheel</h2>
+            <p>The spinning wheel replaces traditional dice and adds excitement to the game:</p>
+            <ul>
+                <li><strong>Numbers 1-6:</strong> Move forward by the number shown</li>
+                <li><strong>Visual Appeal:</strong> Beautiful animated spinning effect</li>
+                <li><strong>Fair Play:</strong> Random results ensure fair gameplay</li>
+                <li><strong>Interactive:</strong> Click the wheel or button to spin</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>📋 Board Layout</h2>
+            <div class="game-board-info">
+                <div class="board-item">
+                    <strong>Grid Size:</strong> 8 columns × 5 rows
+                </div>
+                <div class="board-item">
+                    <strong>Total Spaces:</strong> 24 path positions (0-23)
+                </div>
+                <div class="board-item">
+                    <strong>Movement:</strong> Anti-clockwise direction
+                </div>
+                <div class="board-item">
+                    <strong>Path Pattern:</strong> Bottom-right to top-left to bottom-right
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-section">
+            <h2>🏆 Winning the Game</h2>
+            <ul>
+                <li>Be the first player to reach or pass the "FINISH" space</li>
+                <li>You don't need to land exactly on the finish - passing it counts as winning</li>
+                <li>The winner's score is automatically saved to the leaderboard</li>
+                <li>You can start a new game or return to the main menu</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>🎯 Educational Value</h2>
+            <p>Tajwid Warrior is designed to promote learning of Islamic principles:</p>
+            <ul>
+                <li><strong>Family Bonding:</strong> Perfect for family gatherings and Islamic study groups</li>
+                <li><strong>Educational:</strong> Teaches patience, strategy, and Islamic values</li>
+                <li><strong>Interactive:</strong> Engaging gameplay makes learning fun</li>
+                <li><strong>Accessible:</strong> Suitable for all ages and skill levels</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>⚙️ Game Controls</h2>
+            <ul>
+                <li><strong>Spin Wheel:</strong> Click the wheel or "Spin Wheel" button</li>
+                <li><strong>New Game:</strong> Reset the game and start over</li>
+                <li><strong>Rules:</strong> View these game rules anytime</li>
+                <li><strong>Leaderboard:</strong> Check high scores and achievements</li>
+            </ul>
+        </div>
+
+        <div class="rules-section">
+            <h2>💡 Tips for Success</h2>
+            <ul>
+                <li>Pay attention to your position and plan your moves</li>
+                <li>Watch other players' positions to strategize</li>
+                <li>Don't get discouraged by bad spins - the game can change quickly</li>
+                <li>Focus on having fun and learning together</li>
+                <li>Use the game as an opportunity to discuss Islamic values</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="start-game.html" class="btn">🚀 Start Playing Now</a>
+            <a href="game.html" class="btn">🎮 Continue Game</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Tajwid Warrior. Made with ❤️ for Islamic education.</p>
+    </footer>
+</body>
+</html> 

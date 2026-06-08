@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - Tajwid Warrior</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+
+        .leaderboard-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            padding: 0.8rem 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border-color: #e94560;
+        }
+
+        .tab-button:hover {
+            transform: translateY(-2px);
+        }
+
+        .leaderboard-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            margin-bottom: 2rem;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .leaderboard-table th {
+            background: rgba(233, 69, 96, 0.2);
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .rank {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .rank-1 {
+            color: #ffd700;
+        }
+
+        .rank-2 {
+            color: #c0c0c0;
+        }
+
+        .rank-3 {
+            color: #cd7f32;
+        }
+
+        .player-name {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .player-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .score {
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .achievements {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .achievement {
+            background: rgba(233, 69, 96, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(233, 69, 96, 0.3);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 4px solid #e94560;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #e94560;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            opacity: 0.7;
+        }
+
+        .empty-state h3 {
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 100px 1rem 1rem;
+            }
+            
+            .leaderboard-table {
+                font-size: 0.9rem;
+            }
+            
+            .leaderboard-table th,
+            .leaderboard-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎲 Tajwid Warrior</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="game.html">Play Game</a>
+            <a href="rules.html">Rules</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🏆 Leaderboard</h1>
+            <p>Top players and their achievements in Tajwid Warrior</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalGames">0</div>
+                <div>Total Games Played</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalPlayers">0</div>
+                <div>Unique Players</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="highestScore">0</div>
+                <div>Highest Score</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="averageScore">0</div>
+                <div>Average Score</div>
+            </div>
+        </div>
+
+        <div class="leaderboard-tabs">
+            <button class="tab-button active" onclick="showTab('all-time')">🏆 All Time</button>
+            <button class="tab-button" onclick="showTab('recent')">📅 Recent Games</button>
+            <button class="tab-button" onclick="showTab('today')">📆 Today</button>
+        </div>
+
+        <div class="leaderboard-section">
+            <h2>🏆 Top Players</h2>
+            <div id="leaderboardContent">
+                <!-- Leaderboard content will be loaded here -->
+            </div>
+        </div>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <a href="start-game.html" class="btn">🎮 Play New Game</a>
+            <a href="game.html" class="btn">🔄 Continue Game</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Tajwid Warrior. Made with ❤️ for Islamic education.</p>
+    </footer>
+
+    <script>
+        let currentTab = 'all-time';
+        let leaderboardData = [];
+
+        // Load leaderboard data
+        function loadLeaderboard() {
+            const savedData = localStorage.getItem('tajwidWarriorLeaderboard');
+            leaderboardData = savedData ? JSON.parse(savedData) : [];
+            updateStats();
+            renderLeaderboard();
+        }
+
+        // Update statistics
+        function updateStats() {
+            const totalGames = leaderboardData.length;
+            const uniquePlayers = new Set(leaderboardData.map(entry => entry.name)).size;
+            const highestScore = leaderboardData.length > 0 ? Math.max(...leaderboardData.map(entry => entry.score)) : 0;
+            const averageScore = leaderboardData.length > 0 ? Math.round(leaderboardData.reduce((sum, entry) => sum + entry.score, 0) / leaderboardData.length) : 0;
+
+            document.getElementById('totalGames').textContent = totalGames;
+            document.getElementById('totalPlayers').textContent = uniquePlayers;
+            document.getElementById('highestScore').textContent = highestScore;
+            document.getElementById('averageScore').textContent = averageScore;
+        }
+
+        // Render leaderboard
+        function renderLeaderboard() {
+            const content = document.getElementById('leaderboardContent');
+            
+            if (leaderboardData.length === 0) {
+                content.innerHTML = `
+                    <div class="empty-state">
+                        <h3>No games played yet!</h3>
+                        <p>Be the first to play Tajwid Warrior and set a high score!</p>
+                        <a href="start-game.html" class="btn">🎮 Start Playing</a>
+                    </div>
+                `;
+                return;
+            }
+
+            // Filter data based on current tab
+            let filteredData = [...leaderboardData];
+            
+            if (currentTab === 'recent') {
+                // Show last 10 games
+                filteredData = leaderboardData.slice(-10).reverse();
+            } else if (currentTab === 'today') {
+                const today = new Date().toDateString();
+                filteredData = leaderboardData.filter(entry => 
+                    new Date(entry.date).toDateString() === today
+                );
+            } else {
+                // All time - sort by score
+                filteredData.sort((a, b) => b.score - a.score);
+            }
+
+            let tableHTML = `
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Player</th>
+                            <th>Score</th>
+                            <th>Players</th>
+                            <th>Date</th>
+                            <th>Achievements</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            filteredData.forEach((entry, index) => {
+                const rank = index + 1;
+                const rankClass = rank <= 3 ? `rank-${rank}` : '';
+                const achievement = getAchievement(entry.score);
+                
+                tableHTML += `
+                    <tr>
+                        <td><span class="rank ${rankClass}">#${rank}</span></td>
+                        <td>
+                            <div class="player-name">
+                                <div class="player-avatar">${entry.name.charAt(0).toUpperCase()}</div>
+                                ${entry.name}
+                            </div>
+                        </td>
+                        <td><span class="score">${entry.score}</span></td>
+                        <td>${entry.players} players</td>
+                        <td>${formatDate(entry.date)}</td>
+                        <td>
+                            <div class="achievements">
+                                <span class="achievement">${achievement}</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += `
+                    </tbody>
+                </table>
+            `;
+
+            content.innerHTML = tableHTML;
+        }
+
+        // Get achievement based on score
+        function getAchievement(score) {
+            if (score >= 100) return '🏆 Master';
+            if (score >= 80) return '🥇 Champion';
+            if (score >= 60) return '🥈 Expert';
+            if (score >= 40) return '🥉 Skilled';
+            if (score >= 20) return '⭐ Beginner';
+            return '🎯 New Player';
+        }
+
+        // Format date
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString();
+        }
+
+        // Show tab
+        function showTab(tab) {
+            currentTab = tab;
+            
+            // Update active tab button
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderLeaderboard();
+        }
+
+        // Load leaderboard when page loads
+        document.addEventListener('DOMContentLoaded', loadLeaderboard);
+    </script>
+</body>
+</html> 

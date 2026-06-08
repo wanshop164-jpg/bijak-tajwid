@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Setup Game - Tajwid Warrior</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+
+        .setup-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .setup-section h2 {
+            color: #e94560;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .player-count-selector {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .count-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .count-btn.active {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            border-color: #e94560;
+        }
+
+        .count-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .player-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .player-card h3 {
+            color: #e94560;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .player-input {
+            width: 100%;
+            padding: 0.8rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .player-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .color-option.selected {
+            border-color: white;
+            transform: scale(1.1);
+        }
+
+        .start-btn {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        .start-btn:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 100px 1rem 1rem;
+            }
+            
+            .players-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎲 Tajwid Warrior</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="game.html">Play Game</a>
+            <a href="rules.html">Rules</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>🎮 Setup Game</h1>
+            <p>Configure your players and start the Tajwid Warrior adventure!</p>
+        </div>
+
+        <div class="setup-section">
+            <h2>👥 Number of Players</h2>
+            <div class="player-count-selector">
+                <button class="count-btn active" data-count="2">2 Players</button>
+                <button class="count-btn" data-count="3">3 Players</button>
+                <button class="count-btn" data-count="4">4 Players</button>
+                <button class="count-btn" data-count="5">5 Players</button>
+            </div>
+        </div>
+
+        <div class="setup-section">
+            <h2>🎨 Player Configuration</h2>
+            <div class="players-grid" id="playersGrid">
+                <!-- Player cards will be generated here -->
+            </div>
+        </div>
+
+        <button class="start-btn" id="startBtn" onclick="startGame()">🚀 Start Game</button>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Tajwid Warrior. Made with ❤️ for Islamic education.</p>
+    </footer>
+
+    <script>
+        const colors = ['#e94560', '#4CAF50', '#2196F3', '#FF9800', '#9C27B0'];
+        let playerCount = 2;
+        let players = [];
+
+        function initializePlayers() {
+            players = [];
+            for (let i = 0; i < playerCount; i++) {
+                players.push({
+                    name: `Player ${i + 1}`,
+                    color: colors[i],
+                    position: 0,
+                    score: 1500,
+                    inPrisonRounds: 0,
+                    justSentToPrison: false
+                });
+            }
+            renderPlayers();
+        }
+
+        function renderPlayers() {
+            const grid = document.getElementById('playersGrid');
+            grid.innerHTML = '';
+
+            players.forEach((player, index) => {
+                const card = document.createElement('div');
+                card.className = 'player-card';
+                card.innerHTML = `
+                    <h3>
+                        <div style="width: 20px; height: 20px; background-color: ${player.color}; border-radius: 50%; border: 2px solid white;"></div>
+                        Player ${index + 1}
+                    </h3>
+                    <input type="text" class="player-input" placeholder="Enter player name..." 
+                           value="${player.name}" onchange="updatePlayerName(${index}, this.value)">
+                    <div style="margin-bottom: 1rem;">
+                        <label style="display: block; margin-bottom: 0.5rem;">Choose color:</label>
+                        <div class="color-picker">
+                            ${colors.map((color, colorIndex) => `
+                                <div class="color-option ${player.color === color ? 'selected' : ''}" 
+                                     style="background-color: ${color}"
+                                     onclick="updatePlayerColor(${index}, '${color}')"></div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function updatePlayerName(index, name) {
+            players[index].name = name || `Player ${index + 1}`;
+        }
+
+        function updatePlayerColor(index, color) {
+            // Check if color is already used by another player
+            const isUsed = players.some((p, i) => i !== index && p.color === color);
+            if (isUsed) return;
+
+            players[index].color = color;
+            renderPlayers();
+        }
+
+        function startGame() {
+            // Validate player names
+            const uniqueNames = new Set(players.map(p => p.name.trim()));
+            if (uniqueNames.size !== players.length) {
+                alert('Please ensure all players have unique names!');
+                return;
+            }
+
+            // Save players to localStorage
+            localStorage.setItem('tajwidWarriorPlayers', JSON.stringify(players));
+            
+            // Redirect to game
+            window.location.href = 'game.html';
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initializePlayers();
+
+            // Player count selector
+            document.querySelectorAll('.count-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    playerCount = parseInt(btn.dataset.count);
+                    initializePlayers();
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

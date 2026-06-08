@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid Warrior - Islamic Educational Game</title>
+    <meta name="description" content="Learn Tajwid rules through an exciting board game experience. Master Quranic recitation while having fun with friends and family!">
+    <meta name="keywords" content="tajwid, quran, islamic game, educational game, quranic recitation, islamic learning, board game, muslim education">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Tajwid Warrior - Learn Tajwid Through Gaming">
+    <meta property="og:description" content="Learn Tajwid rules through an exciting board game experience. Master Quranic recitation while having fun with friends and family.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tajwidwarrior.com">
+    <meta property="og:image" content="https://tajwidwarrior.com/images/tajwid-warrior-og.jpg">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tajwid Warrior - Learn Tajwid Through Gaming">
+    <meta name="twitter:description" content="Learn Tajwid rules through an exciting board game experience. Master Quranic recitation while having fun with friends and family.">
+    <meta name="twitter:image" content="https://tajwidwarrior.com/images/tajwid-warrior-og.jpg">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            margin: 1rem;
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .game-title {
+            color: #e94560;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-description {
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .launch-button {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 1rem;
+        }
+
+        .launch-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .loading {
+            display: none;
+            margin-top: 1rem;
+            color: #e94560;
+            font-weight: bold;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(233, 69, 96, 0.3);
+            border-radius: 50%;
+            border-top-color: #e94560;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .features {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .game-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 1.5rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="game-icon">🎲</div>
+        <h1 class="game-title">Tajwid Warrior</h1>
+        <p class="game-description">
+            Learn the beautiful rules of Tajwid through an exciting board game experience. 
+            Master Quranic recitation while having fun with friends and family!
+        </p>
+        
+        <a href="start-game.html" class="launch-button" onclick="showLoading()">
+            🚀 Launch Game
+        </a>
+        
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            Opening game...
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div>Educational</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">👥</div>
+                <div>Multiplayer</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎮</div>
+                <div>Interactive</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <div>Accessible</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showLoading() {
+            const loading = document.getElementById('loading');
+            const button = document.querySelector('.launch-button');
+            
+            button.style.display = 'none';
+            loading.style.display = 'block';
+            
+            // Automatically redirect after a short delay
+            setTimeout(() => {
+                window.location.href = 'start-game.html';
+            }, 1000);
+        }
+
+        // Auto-launch after 3 seconds if user doesn't click
+        setTimeout(() => {
+            const button = document.querySelector('.launch-button');
+            if (button.style.display !== 'none') {
+                showLoading();
+            }
+        }, 3000);
+    </script>
+</body>
+</html> 

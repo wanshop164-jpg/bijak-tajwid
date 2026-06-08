@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - Tajwid Warrior</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #e94560;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 120px 2rem 2rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            color: #e94560;
+            margin-bottom: 1rem;
+        }
+
+        .about-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .about-section h2 {
+            color: #e94560;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .about-section p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .mission-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border-left: 4px solid #e94560;
+        }
+
+        .mission-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e94560, #ff6b6b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1rem;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border-left: 3px solid #ff6b6b;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 1rem 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+            color: white;
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 100px 1rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🎲 Tajwid Warrior</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="game.html">Play Game</a>
+            <a href="rules.html">Rules</a>
+            <a href="leaderboard.html">Leaderboard</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>📖 About Tajwid Warrior</h1>
+            <p>Learn about our mission to make Tajwid education engaging and accessible</p>
+        </div>
+
+        <div class="about-section">
+            <h2>🎯 Our Story</h2>
+            <p>Tajwid Warrior was born from a simple yet powerful idea: making the learning of Tajwid (the rules of Quranic recitation) not just educational, but truly enjoyable. In a world where traditional learning methods can sometimes feel monotonous, we envisioned a way to combine the sacred knowledge of Tajwid with the excitement and engagement of modern gaming.</p>
+            
+            <p>Our journey began when we realized that many students, both young and old, struggled to maintain interest in learning Tajwid rules through conventional methods. The complex rules of Noon Sakinah, Meem Sakinah, Madd, Qalqalah, and other Tajwid principles needed a fresh, interactive approach that would make learning both effective and fun.</p>
+        </div>
+
+        <div class="mission-vision">
+            <div class="mission-card">
+                <div class="mission-icon">🎯</div>
+                <h3>Our Mission</h3>
+                <p>To revolutionize Islamic education by creating engaging, interactive learning experiences that make mastering Tajwid rules accessible to everyone, regardless of age or background.</p>
+            </div>
+            <div class="mission-card">
+                <div class="mission-icon">👁️</div>
+                <h3>Our Vision</h3>
+                <p>To become the leading platform for Islamic educational games, fostering a love for Quranic recitation and helping millions of Muslims worldwide perfect their Tajwid skills.</p>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>🎮 Why We Created This Game</h2>
+            <p>Tajwid is not just about reading the Quran correctly; it's about connecting with the divine words in the most beautiful and proper way. However, learning these rules can be challenging, especially for beginners. Traditional methods often involve:</p>
+            
+            <ul style="margin-left: 2rem; margin-bottom: 1rem;">
+                <li>Memorizing complex rules without practical application</li>
+                <li>Limited interactive engagement</li>
+                <li>Difficulty in retaining information</li>
+                <li>Lack of motivation to continue learning</li>
+            </ul>
+            
+            <p>Tajwid Warrior addresses these challenges by providing an immersive, game-based learning experience that makes every rule memorable and every lesson engaging.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>✨ What Makes Us Different</h2>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <strong>Authentic Content</strong>
+                    <p>All Tajwid rules and examples are based on authentic Islamic scholarship</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎮</div>
+                    <strong>Interactive Learning</strong>
+                    <p>Learn through gameplay, not just memorization</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <strong>Social Learning</strong>
+                    <p>Play with family and friends to enhance the learning experience</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <strong>Accessible</strong>
+                    <p>Available on any device, anytime, anywhere</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <strong>Progress Tracking</strong>
+                    <p>Monitor your improvement and celebrate achievements</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🕌</div>
+                    <strong>Islamic Values</strong>
+                    <p>Promotes Islamic education and Quranic learning</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>👨‍💻 Our Team</h2>
+            <p>We are a dedicated team of Islamic educators, game developers, and technology enthusiasts who share a common passion for making Islamic education more accessible and engaging.</p>
+            
+            <div class="team-section">
+                <div class="team-member">
+                    <div class="member-avatar">A</div>
+                    <h4>Ahmed Al-Rashid</h4>
+                    <p>Lead Developer & Islamic Scholar</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">F</div>
+                    <h4>Fatima Zahra</h4>
+                    <p>Educational Content Director</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">M</div>
+                    <h4>Muhammad Hassan</h4>
+                    <p>Game Design & UX Specialist</p>
+                </div>
+                <div class="team-member">
+                    <div class="member-avatar">A</div>
+                    <h4>Aisha Bint Omar</h4>
+                    <p>Community Manager</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-section">
+            <h2>🤝 Join Our Community</h2>
+            <p>We believe that learning is most effective when done together. Join our growing community of Tajwid learners and help us spread the love for proper Quranic recitation.</p>
+            
+            <p>Whether you're a beginner just starting your Tajwid journey or an advanced learner looking to perfect your skills, Tajwid Warrior has something for everyone. Our game is designed to grow with you, offering increasingly challenging content as you progress.</p>
+            
+            <p>We're constantly working to improve and expand our game based on community feedback. Your suggestions and experiences help us create an even better learning environment for everyone.</p>
+        </div>
+
+        <div class="about-section">
+            <h2>📞 Contact Us</h2>
+            <p>We'd love to hear from you! Whether you have questions, suggestions, or just want to share your experience with Tajwid Warrior, please don't hesitate to reach out.</p>
+            
+            <p><strong>Email:</strong> contact@tajwidwarrior.com</p>
+            <p><strong>Follow us:</strong> @TajwidWarrior on social media</p>
+            <p><strong>Support:</strong> Available 24/7 for technical assistance</p>
+        </div>
+
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="start-game.html" class="btn">🚀 Start Your Tajwid Journey</a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 Tajwid Warrior. Made with ❤️ for Islamic education.</p>
+    </footer>
+</body>
+</html> 

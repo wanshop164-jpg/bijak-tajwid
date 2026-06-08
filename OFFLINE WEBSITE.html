@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tajwid Warrior - Complete Offline Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .offline-container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 3rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .offline-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .title {
+            color: #e94560;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .description {
+            margin-bottom: 2rem;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #e94560 0%, #ff6b6b 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .offline-badge {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .pages-list {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: left;
+        }
+
+        .pages-list h3 {
+            color: #e94560;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .page-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .page-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .page-item a {
+            color: white;
+            text-decoration: none;
+            flex: 1;
+        }
+
+        .page-item a:hover {
+            color: #e94560;
+        }
+
+        @media (max-width: 768px) {
+            .offline-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="offline-container">
+        <div class="offline-badge">🖥️ COMPLETE OFFLINE WEBSITE</div>
+        
+        <div class="offline-icon">🎲</div>
+        <h1 class="title">Tajwid Warrior</h1>
+        <p class="subtitle">Complete Offline Website - No Hosting Required!</p>
+        
+        <p class="description">
+            This is a fully functional website that works completely offline. 
+            All files are included and no internet connection is needed after the initial download.
+        </p>
+
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🖥️</div>
+                <strong>Offline Ready</strong>
+                <p>Works without internet</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <strong>Mobile Friendly</strong>
+                <p>Works on all devices</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎮</div>
+                <strong>Full Game</strong>
+                <p>Complete Tajwid game</p>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <a href="index.html" class="btn btn-primary">🏠 Open Main Website</a>
+            <a href="game.html" class="btn btn-secondary">🎮 Play Game Directly</a>
+        </div>
+
+        <div class="pages-list">
+            <h3>📄 All Available Pages</h3>
+            <div class="page-item">
+                <span>🏠</span>
+                <a href="index.html">Home Page</a>
+            </div>
+            <div class="page-item">
+                <span>🎮</span>
+                <a href="game.html">Game Page</a>
+            </div>
+            <div class="page-item">
+                <span>🚀</span>
+                <a href="start-game.html">Start Game</a>
+            </div>
+            <div class="page-item">
+                <span>📖</span>
+                <a href="rules.html">Game Rules</a>
+            </div>
+            <div class="page-item">
+                <span>🏆</span>
+                <a href="leaderboard.html">Leaderboard</a>
+            </div>
+            <div class="page-item">
+                <span>ℹ️</span>
+                <a href="about.html">About</a>
+            </div>
+            <div class="page-item">
+                <span>📞</span>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="page-item">
+                <span>🔒</span>
+                <a href="privacy.html">Privacy Policy</a>
+            </div>
+        </div>
+
+        <p style="margin-top: 2rem; opacity: 0.8; font-size: 0.9rem;">
+            💡 <strong>Tip:</strong> Double-click any HTML file to open it in your browser, 
+            or use the "Open Website.bat" file for automatic opening.
+        </p>
+    </div>
+
+    <script>
+        // Auto-redirect to main website after 5 seconds
+        setTimeout(() => {
+            if (confirm('Would you like to go to the main website now?')) {
+                window.location.href = 'index.html';
+            }
+        }, 5000);
+    </script>
+</body>
+</html> 
